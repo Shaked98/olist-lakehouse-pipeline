@@ -1,0 +1,16 @@
+resources:
+  schemas:
+    bronze:
+      name: bronze
+      catalog_name: ${var.catalog}
+      comment: Raw data ingestion layer.
+
+    silver:
+      name: silver
+      catalog_name: ${var.catalog}
+      comment: Cleaned and deduplicated data.
+
+    gold:
+      name: gold
+      catalog_name: ${var.catalog}
+      comment: Aggregated and enriched data for analytics and reporting.

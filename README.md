@@ -1,16 +1,17 @@
 # Olist Lakehouse Pipeline
 
-The project shows end-to-end data pipeline using data engineering best practices on Databricks.
+The project shows an end-to-end data pipeline using data engineering best practices on Databricks.
 
 It turns raw e-commerce data from Olist into analytics tables.
 
 These will help explore how delivery delays relate to review scores, and which product categories and states perform best.
 
-**Status:** in progress. The project structure and bundle deployment are in place. The Bronze, Silver and Gold layers are next.
+**Status:** in progress. The Bronze layer loads all nine source tables. Silver, Gold and the dashboard are next.
 
 ## Tech stack
 
 - Databricks Free Edition (serverless compute, Unity Catalog)
+- Auto Loader and Delta Lake for ingestion
 - Databricks Asset Bundles and the Databricks CLI for deployment
 - Git and GitHub for version control
 
@@ -20,7 +21,8 @@ These will help explore how delivery delays relate to review scores, and which p
 |---|---|
 | `databricks.yml` | Bundle configuration and deployment target |
 | `src/` | Pipeline code |
-| `resources/` | Job and pipeline definitions |
+| `resources/` | Schema, Volume and job definitions |
+| `scripts/` | Local helper scripts |
 | `tests/` | Tests for the transformation logic |
 | `docs/` | Architecture diagram and screenshots |
 
@@ -50,7 +52,44 @@ You need a Databricks workspace with Unity Catalog and the [Databricks CLI](http
    databricks bundle deploy -t dev
    ```
 
-The bundle uses a catalog named `workspace` by default. To use another one, add `--var="catalog=<name>"` to the bundle commands.
+4. Download the [dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract it outside the repo. Optionally, profile the files first. This flags any CSV with line breaks inside its values:
+
+   ```bash
+   python scripts/profile_csvs.py <data-folder>
+   ```
+
+5. Upload each CSV to its own folder in the `raw_files` Volume (Bash). To find your Bronze schema name, run `databricks bundle summary -t dev`.
+
+   ```bash
+   (
+     cd <data-folder> || exit
+     V=dbfs:/Volumes/workspace/<bronze-schema>/raw_files
+     for f in *.csv; do
+       t=${f%.csv}; t=${t#olist_}; t=${t%_dataset}
+       databricks fs mkdir "$V/$t" && databricks fs cp "$f" "$V/$t/$f"
+     done
+   )
+   ```
+
+6. Load the Bronze tables:
+
+   ```bash
+   databricks bundle run bronze_ingestion -t dev
+   ```
+
+The job is safe to rerun: files that are already loaded are skipped.
+
+The bundle uses a catalog named `workspace` by default. To use another one, add `--var="catalog=<name>"` to the bundle commands and change `workspace` in the upload path.
+
+### Reloading a table
+
+To reload a Bronze table from scratch, reset the table and its checkpoint together:
+
+1. Drop the table.
+2. Delete its folder in the `checkpoints` Volume.
+3. Run the job again.
+
+If you delete only the checkpoint, the job appends every row again and duplicates the data.
 
 ## Data
 
