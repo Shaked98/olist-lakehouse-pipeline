@@ -1,0 +1,8 @@
+resources:
+  volumes:
+    raw_files:
+      name: raw_files
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}
+      volume_type: MANAGED
+      comment: Volume for storing raw files.
