@@ -3,9 +3,15 @@ resources:
     bronze_ingestion:
       name: bronze_ingestion
       tasks:
-        - task_key: ingest_orders
-          notebook_task:
-            notebook_path: ../src/bronze/ingest_orders.py
-            base_parameters:
-              catalog: ${var.catalog}
-              schema: ${resources.schemas.bronze.name}
+        - task_key: ingest_tables
+          for_each_task:
+            inputs: '["orders", "customers", "geolocation", "order_items", "order_payments", "order_reviews", "products", "sellers", "product_category_name_translation"]'
+            concurrency: 3
+            task:
+              task_key: ingest_table
+              notebook_task:
+                notebook_path: ../src/bronze/ingest_table.py
+                base_parameters:
+                  catalog: ${var.catalog}
+                  schema: ${resources.schemas.bronze.name}
+                  table: "{{input}}"
