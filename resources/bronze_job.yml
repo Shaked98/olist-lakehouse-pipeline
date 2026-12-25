@@ -1,0 +1,11 @@
+resources:
+  jobs:
+    bronze_ingestion:
+      name: bronze_ingestion
+      tasks:
+        - task_key: ingest_orders
+          notebook_task:
+            notebook_path: ../src/bronze/ingest_orders.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${resources.schemas.bronze.name}

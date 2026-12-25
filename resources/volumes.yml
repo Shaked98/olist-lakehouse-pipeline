@@ -6,3 +6,10 @@ resources:
       schema_name: ${resources.schemas.bronze.name}
       volume_type: MANAGED
       comment: Volume for storing raw files.
+
+    checkpoints:
+      name: checkpoints
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}
+      volume_type: MANAGED
+      comment: The volume holds Auto Loader checkpoints.
