@@ -1,0 +1,737 @@
+{
+  "datasets": [
+    {
+      "name": "kpis",
+      "displayName": "KPIs",
+      "queryLines": [
+        "SELECT\n",
+        "  sum(o.sales_amount) AS sales,\n",
+        "  count(*) AS orders,\n",
+        "  sum(o.sales_amount) / count(*) AS average_order_value,\n",
+        "  count_if(o.is_late) / count(o.is_late) AS late_rate,\n",
+        "  avg(o.review_score) AS average_review\n",
+        "FROM fact_orders o\n",
+        "WHERE o.is_sale AND o.purchase_month BETWEEN DATE'2017-01-01' AND DATE'2018-08-01'"
+      ]
+    },
+    {
+      "name": "monthly",
+      "displayName": "Monthly sales",
+      "queryLines": [
+        "SELECT purchase_month, orders, sales\n",
+        "FROM monthly_sales\n",
+        "ORDER BY purchase_month"
+      ]
+    },
+    {
+      "name": "delivery",
+      "displayName": "Delivery and reviews",
+      "queryLines": [
+        "SELECT delivery_group, reviewed_orders, average_review_score, low_review_rate\n",
+        "FROM delivery_vs_reviews\n",
+        "ORDER BY delivery_group"
+      ]
+    },
+    {
+      "name": "categories",
+      "displayName": "Top categories",
+      "queryLines": [
+        "SELECT\n",
+        "  initcap(replace(product_category, '_', ' ')) AS category,\n",
+        "  sum(sales) AS sales\n",
+        "FROM category_state_performance\n",
+        "GROUP BY ALL\n",
+        "ORDER BY sales DESC\n",
+        "LIMIT 10"
+      ]
+    },
+    {
+      "name": "states",
+      "displayName": "Largest states",
+      "queryLines": [
+        "SELECT\n",
+        "  c.customer_state AS state,\n",
+        "  count(*) AS orders,\n",
+        "  count_if(o.is_late) / count(o.is_late) AS late_rate\n",
+        "FROM fact_orders o\n",
+        "JOIN dim_customers c ON o.customer_id = c.customer_id\n",
+        "WHERE o.is_sale\n",
+        "GROUP BY ALL\n",
+        "ORDER BY orders DESC\n",
+        "LIMIT 10"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Olist e-commerce performance\n",
+                "The headline numbers and monthly sales cover January 2017 to August 2018. The other charts cover all orders, September 2016 to October 2018. Sales are item prices without shipping, and exclude canceled and unavailable orders."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "sales",
+                      "expression": "`sales`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sales",
+                  "displayName": "Sales",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "BRL",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sales"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "orders",
+                      "expression": "`orders`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "orders",
+                  "displayName": "Orders",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Orders"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_aov",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "average_order_value",
+                      "expression": "`average_order_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "average_order_value",
+                  "displayName": "Average order value",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "BRL",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "abbreviation": "compact"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Average order value"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_late",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "late_rate",
+                      "expression": "`late_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "late_rate",
+                  "displayName": "Late deliveries",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Late deliveries"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_review",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "average_review",
+                      "expression": "`average_review`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "average_review",
+                  "displayName": "Average review (1-5)",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Average review (1-5)"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "monthly_sales",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "fields": [
+                    {
+                      "name": "purchase_month",
+                      "expression": "`purchase_month`"
+                    },
+                    {
+                      "name": "sales",
+                      "expression": "`sales`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "purchase_month",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "axis": {
+                    "title": "Month"
+                  }
+                },
+                "y": {
+                  "fieldName": "sales",
+                  "displayName": "Sales",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "BRL",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Sales"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly sales",
+                "showDescription": true,
+                "description": "Full months only"
+              },
+              "mark": {
+                "colors": [
+                  "#4a94ea"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "review_by_delivery",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery",
+                  "fields": [
+                    {
+                      "name": "delivery_group",
+                      "expression": "`delivery_group`"
+                    },
+                    {
+                      "name": "average_review_score",
+                      "expression": "`average_review_score`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "delivery_group",
+                  "displayName": "Delivery",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "axis": {
+                    "title": "Delivery"
+                  }
+                },
+                "y": {
+                  "fieldName": "average_review_score",
+                  "displayName": "Average review score",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Average review score"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Late orders get much lower review scores",
+                "showDescription": true,
+                "description": "Average score (1-5) by when the order arrived compared with its estimate"
+              },
+              "mark": {
+                "colors": [
+                  "#4a94ea"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "low_by_delivery",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery",
+                  "fields": [
+                    {
+                      "name": "delivery_group",
+                      "expression": "`delivery_group`"
+                    },
+                    {
+                      "name": "low_review_rate",
+                      "expression": "`low_review_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "delivery_group",
+                  "displayName": "Delivery",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "axis": {
+                    "title": "Delivery"
+                  }
+                },
+                "y": {
+                  "fieldName": "low_review_rate",
+                  "displayName": "Low review rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 1
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Low review rate"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Most orders over a week late get a low review",
+                "showDescription": true,
+                "description": "Share of reviewed orders with an average score of 2 or less"
+              },
+              "mark": {
+                "colors": [
+                  "#4a94ea"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 10,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "top_categories",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "categories",
+                  "fields": [
+                    {
+                      "name": "sales",
+                      "expression": "`sales`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sales",
+                  "displayName": "Sales",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "BRL",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Sales"
+                  }
+                },
+                "y": {
+                  "fieldName": "category",
+                  "displayName": "Category",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  },
+                  "axis": {
+                    "title": "Category"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 product categories by sales"
+              },
+              "mark": {
+                "colors": [
+                  "#4a94ea"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "late_by_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "states",
+                  "fields": [
+                    {
+                      "name": "late_rate",
+                      "expression": "`late_rate`"
+                    },
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "late_rate",
+                  "displayName": "Late delivery rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 1
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Late delivery rate"
+                  }
+                },
+                "y": {
+                  "fieldName": "state",
+                  "displayName": "Customer state",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  },
+                  "axis": {
+                    "title": "Customer state"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Late delivery rate by state",
+                "showDescription": true,
+                "description": "The 10 states with the most orders"
+              },
+              "mark": {
+                "colors": [
+                  "#4a94ea"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 17,
+            "width": 3,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "notes",
+            "multilineTextboxSpec": {
+              "lines": [
+                "99% of orders in this dataset have a review, so the scores describe these orders, not online shoppers in general. A link between late delivery and low scores does not prove that one causes the other.\n",
+                "Data: Brazilian E-Commerce Public Dataset by Olist, Kaggle, CC BY-NC-SA 4.0."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 25,
+            "width": 6,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}

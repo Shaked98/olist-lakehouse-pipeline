@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    gold_pipeline:
+      name: gold_pipeline
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.gold.name}
+      serverless: true
+      root_path: ../src # lets the pipeline import from src/transforms
+      libraries:
+        - glob:
+            include: ../src/gold/**
+      configuration:
+        silver_schema: ${var.catalog}.${resources.schemas.silver.name}

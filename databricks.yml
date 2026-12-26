@@ -8,6 +8,10 @@ variables:
   catalog:
     description: The catalog name for the project
     default: workspace
+  warehouse_id:
+    description: The SQL warehouse that runs the dashboard queries
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 targets:
   dev:

@@ -1,0 +1,8 @@
+resources:
+  dashboards:
+    olist_overview:
+      display_name: Olist e-commerce performance
+      file_path: ../src/dashboards/olist_overview.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${resources.schemas.gold.name}

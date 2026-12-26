@@ -79,3 +79,33 @@
 **Why:** Eight orders are marked as delivered but have no delivery date. They are still real sales, so dropping them would make revenue wrong. A repeated key is different: it would silently inflate every total built on that table.
 
 **Tradeoff:** Gold has to handle the questionable values that Silver keeps. The key check runs after the tables are updated, so it reports duplicates but doesn't undo them.
+
+## 9. What counts as a sale and a late delivery
+
+**Context:** The source has no column for either one, and different definitions give different results.
+
+**Decision:** Sales are item prices without shipping, for orders that were not canceled or unavailable. An order is late if it was delivered on a later date than estimated. Sales are reported by purchase date, only for the full months from January 2017 to August 2018.
+
+**Why:** Shipping isn't product revenue. The estimated delivery has no meaningful time of day, so comparing exact times would mark orders that arrived on the promised day as late. The partial months at both ends would look like a collapse in sales.
+
+**Tradeoff:** Sales don't match the amount customers paid, which includes shipping. Orders that were never delivered have no delay, so they are missing from the late rate.
+
+## 10. Business rules in plain functions
+
+**Context:** Pipeline code only runs inside a pipeline, which makes it hard to test (see decision 6).
+
+**Decision:** The Gold calculations are plain functions in `src/transforms`. The pipeline files only read the tables and call them.
+
+**Why:** I can test the rules on my laptop with a few hand-written rows, including an order with several items and payments that would double its sales if joined wrongly.
+
+**Tradeoff:** There is one more layer to follow when reading the code. The tests don't cover the pipeline setup itself, so I still need a run in dev.
+
+## 11. A web app that reads a snapshot
+
+**Context:** I want visitors to my website to explore the results. The AI/BI dashboard lives in my workspace, and on Free Edition a Databricks App stops 24 hours after it starts.
+
+**Decision:** I keep the dashboard in Databricks and also built a static web app. A script exports summaries from Gold to one file, which the app reads.
+
+**Why:** The app is always available, costs nothing to run and needs no login or access to my workspace. The dataset is historical, so a snapshot doesn't go out of date.
+
+**Tradeoff:** If Gold changes, I have to run the export again and commit the new file. The app adds up counts and calculates rates itself, so those formulas exist in both places.

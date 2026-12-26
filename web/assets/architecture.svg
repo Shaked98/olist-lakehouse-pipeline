@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1010" font-family="Archivo, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="ti de">
+<title id="ti">Olist lakehouse architecture</title>
+<desc id="de">CSV files go into a Unity Catalog Volume. A job with Auto Loader fills nine Bronze tables. A declarative pipeline builds eight Silver tables, and a second one builds the Gold star schema. An AI/BI dashboard and a web app use the Gold tables. Asset Bundles deploy everything from GitHub.</desc>
+<style>.flow{stroke-dasharray:4 14;stroke-linecap:round}@media (prefers-reduced-motion:no-preference){.flow{animation:f 1.1s linear infinite}}@keyframes f{to{stroke-dashoffset:-18}}</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5cc3d6"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a57"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa9b0"/></marker>
+</defs><rect width="1600" height="1010" rx="20" fill="#0c2227"/>
+<text x="48" y="66" font-size="34" fill="#f2f8f9" font-weight="700" text-anchor="start">Olist Lakehouse</text>
+<text x="48" y="96" font-size="18" fill="#a9c0c6" font-weight="400" text-anchor="start">Nine CSV files to a tested star schema, a dashboard and a web app</text>
+<rect x="236" y="128" width="1020" height="614" rx="18" fill="#0f292f" stroke="#3a616b" stroke-dasharray="2 7" stroke-linecap="round" stroke-width="2"/>
+<text x="260" y="162" font-size="17" fill="#f2f8f9" font-weight="600" text-anchor="start">Databricks: serverless compute, governed by Unity Catalog</text>
+<text x="1232" y="162" font-size="15" fill="#a9c0c6" font-weight="400" text-anchor="end">One job runs all three layers in order</text>
+<rect x="40" y="262" width="150" height="190" rx="12" fill="#132f36" stroke="#2b4d56" />
+<text x="115" y="416" font-size="16" fill="#f2f8f9" font-weight="600" text-anchor="middle">Olist on Kaggle</text>
+<text x="115" y="438" font-size="15" fill="#a9c0c6" font-weight="400" text-anchor="middle">9 CSV files</text>
+<path d="M76 286h42l14 14v66h-56z" fill="#1b414a" stroke="#5cc3d6" stroke-width="2"/>
+<path d="M87 295h42l14 14v66h-56z" fill="#1b414a" stroke="#5cc3d6" stroke-width="2"/>
+<path d="M98 304h42l14 14v66h-56z" fill="#1b414a" stroke="#5cc3d6" stroke-width="2"/>
+<path d="M108 338h36" stroke="#5cc3d6" stroke-width="2"/>
+<path d="M108 349h36" stroke="#5cc3d6" stroke-width="2"/>
+<path d="M108 360h36" stroke="#5cc3d6" stroke-width="2"/>
+<rect x="262" y="262" width="136" height="190" rx="12" fill="#132f36" stroke="#2b4d56" />
+<path d="M290 304v62c0 9 18 16 40 16s40-7 40-16v-62" fill="#1b414a" stroke="#5cc3d6" stroke-width="2"/><ellipse cx="330" cy="304" rx="40" ry="14" fill="#24535e" stroke="#5cc3d6" stroke-width="2"/>
+<text x="330" y="416" font-size="16" fill="#f2f8f9" font-weight="600" text-anchor="middle">Volume</text>
+<text x="330" y="438" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="middle" font-family="Consolas, Menlo, monospace">raw_files</text>
+<rect x="434" y="190" width="216" height="430" rx="12" fill="#132f36" stroke="#2b4d56" />
+<path d="M434 202a12 12 0 0 1 12-12h192a12 12 0 0 1 12 12v6h-216z" fill="#c98a5b"/>
+<text x="454" y="244" font-size="26" fill="#f2f8f9" font-weight="700" text-anchor="start">Bronze</text>
+<text x="454" y="269" font-size="15.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Auto Loader job</text>
+<rect x="454" y="288" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="308" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">orders</text>
+<rect x="454" y="323" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="343" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">customers</text>
+<rect x="454" y="358" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="378" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">order_items</text>
+<rect x="454" y="393" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="413" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">order_payments</text>
+<rect x="454" y="428" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="448" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">order_reviews</text>
+<rect x="454" y="463" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="483" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">products</text>
+<rect x="454" y="498" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="518" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">sellers</text>
+<rect x="454" y="533" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="466" y="553" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">+ 2 more</text>
+<text x="454" y="602" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Text columns, as in source</text>
+<rect x="686" y="190" width="216" height="430" rx="12" fill="#132f36" stroke="#2b4d56" />
+<path d="M686 202a12 12 0 0 1 12-12h192a12 12 0 0 1 12 12v6h-216z" fill="#b9c8cd"/>
+<text x="706" y="244" font-size="26" fill="#f2f8f9" font-weight="700" text-anchor="start">Silver</text>
+<text x="706" y="269" font-size="15.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Lakeflow pipeline</text>
+<rect x="706" y="288" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="308" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">orders</text>
+<rect x="706" y="323" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="343" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">customers</text>
+<rect x="706" y="358" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="378" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">order_items</text>
+<rect x="706" y="393" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="413" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">order_payments</text>
+<rect x="706" y="428" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="448" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">order_reviews</text>
+<rect x="706" y="463" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="483" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">products</text>
+<rect x="706" y="498" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="518" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">sellers</text>
+<rect x="706" y="533" width="176" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="718" y="553" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">geolocation</text>
+<text x="706" y="602" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Typed, one row per key</text>
+<rect x="938" y="190" width="292" height="430" rx="12" fill="#132f36" stroke="#2b4d56" />
+<path d="M938 202a12 12 0 0 1 12-12h268a12 12 0 0 1 12 12v6h-292z" fill="#e6bd4f"/>
+<text x="958" y="244" font-size="26" fill="#f2f8f9" font-weight="700" text-anchor="start">Gold</text>
+<text x="958" y="269" font-size="15.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Lakeflow pipeline</text>
+<rect x="958" y="288" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="308" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">fact_orders</text>
+<rect x="958" y="323" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="343" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">fact_order_items</text>
+<rect x="958" y="358" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="378" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">dim_customers</text>
+<rect x="958" y="393" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="413" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">dim_products</text>
+<rect x="958" y="428" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="448" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">monthly_sales</text>
+<rect x="958" y="463" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="483" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">delivery_vs_reviews</text>
+<rect x="958" y="498" width="252" height="30" rx="6" fill="#0c2227" stroke="#2b4d56" />
+<text x="970" y="518" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">category_state_performance</text>
+<text x="958" y="602" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Star schema and summaries</text>
+<path d="M192 357H254" fill="none" stroke="#5cc3d6" stroke-width="3" opacity=".35"/><path class="flow" d="M192 357H254" fill="none" stroke="#5cc3d6" stroke-width="3" marker-end="url(#a)"/>
+<path d="M400 357H426" fill="none" stroke="#5cc3d6" stroke-width="3" opacity=".35"/><path class="flow" d="M400 357H426" fill="none" stroke="#5cc3d6" stroke-width="3" marker-end="url(#a)"/>
+<path d="M652 405H678" fill="none" stroke="#5cc3d6" stroke-width="3" opacity=".35"/><path class="flow" d="M652 405H678" fill="none" stroke="#5cc3d6" stroke-width="3" marker-end="url(#a)"/>
+<path d="M904 405H930" fill="none" stroke="#5cc3d6" stroke-width="3" opacity=".35"/><path class="flow" d="M904 405H930" fill="none" stroke="#5cc3d6" stroke-width="3" marker-end="url(#a)"/>
+<rect x="434" y="642" width="216" height="76" rx="10" fill="#2a2320" stroke="#ff8a57" />
+<path d="M452 668l6 7 11-14" fill="none" stroke="#ff8a57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="478" y="674" font-size="16" fill="#f2f8f9" font-weight="600" text-anchor="start">Reruns add nothing</text>
+<text x="478" y="698" font-size="14" fill="#a9c0c6" font-weight="400" text-anchor="start">A checkpoint per table</text>
+<rect x="686" y="642" width="216" height="76" rx="10" fill="#2a2320" stroke="#ff8a57" />
+<path d="M704 668l6 7 11-14" fill="none" stroke="#ff8a57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="674" font-size="16" fill="#f2f8f9" font-weight="600" text-anchor="start">Drop, count or fail</text>
+<text x="730" y="698" font-size="14" fill="#a9c0c6" font-weight="400" text-anchor="start">Duplicates stop the run</text>
+<rect x="938" y="642" width="292" height="76" rx="10" fill="#2a2320" stroke="#ff8a57" />
+<path d="M956 668l6 7 11-14" fill="none" stroke="#ff8a57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="982" y="674" font-size="16" fill="#f2f8f9" font-weight="600" text-anchor="start">5 totals must match</text>
+<text x="982" y="698" font-size="14" fill="#a9c0c6" font-weight="400" text-anchor="start">Or the Gold run fails</text>
+<text x="262" y="674" font-size="17" fill="#ffab86" font-weight="600" text-anchor="start">Quality checks</text>
+<text x="262" y="698" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">built into each run</text>
+<rect x="1310" y="190" width="250" height="180" rx="12" fill="#132f36" stroke="#2b4d56" />
+<text x="1330" y="336" font-size="18" fill="#f2f8f9" font-weight="650" text-anchor="start">AI/BI dashboard</text>
+<text x="1330" y="357" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Queries Gold directly</text>
+<rect x="1332" y="278" width="16" height="22" rx="3" fill="#5cc3d6"/>
+<rect x="1356" y="262" width="16" height="38" rx="3" fill="#5cc3d6"/>
+<rect x="1380" y="270" width="16" height="30" rx="3" fill="#5cc3d6"/>
+<rect x="1404" y="246" width="16" height="54" rx="3" fill="#5cc3d6"/>
+<rect x="1428" y="230" width="16" height="70" rx="3" fill="#ff8a57"/>
+<rect x="1452" y="252" width="16" height="48" rx="3" fill="#5cc3d6"/>
+<rect x="1310" y="440" width="250" height="180" rx="12" fill="#132f36" stroke="#2b4d56" />
+<text x="1330" y="586" font-size="18" fill="#f2f8f9" font-weight="650" text-anchor="start">Web app</text>
+<text x="1330" y="607" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">Runs on any static host</text>
+<rect x="1332" y="462" width="150" height="92" rx="8" fill="#0c2227" stroke="#5cc3d6" stroke-width="2"/><path d="M1332 480h150" stroke="#5cc3d6" stroke-width="2"/><path d="M1346 502h52l10 3 10 26 10 8h38" fill="none" stroke="#ff8a57" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1232 280H1302" fill="none" stroke="#5cc3d6" stroke-width="3" opacity=".35"/><path class="flow" d="M1232 280H1302" fill="none" stroke="#5cc3d6" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1232 530H1302" fill="none" stroke="#5cc3d6" stroke-width="3" opacity=".35"/><path class="flow" d="M1232 530H1302" fill="none" stroke="#5cc3d6" stroke-width="3" marker-end="url(#a)"/>
+<text x="1310" y="664" font-size="14.5" fill="#eaf4f6" font-weight="400" text-anchor="start" font-family="Consolas, Menlo, monospace">export_web_data.py</text>
+<text x="1310" y="686" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">compares totals with Gold, then</text>
+<text x="1310" y="706" font-size="14.5" fill="#a9c0c6" font-weight="400" text-anchor="start">writes the app&#x27;s data file</text>
+<rect x="40" y="800" width="1520" height="166" rx="16" fill="#102b31" stroke="#2b4d56" />
+<text x="68" y="838" font-size="20" fill="#f2f8f9" font-weight="700" text-anchor="start">Everything is code</text>
+<rect x="68" y="860" width="300" height="80" rx="12" fill="#0c2227" stroke="#2b4d56" />
+<text x="88" y="892" font-size="18" fill="#f2f8f9" font-weight="650" text-anchor="start">VS Code</text>
+<text x="88" y="918" font-size="15" fill="#a9c0c6" font-weight="400" text-anchor="start">PySpark, SQL and YAML</text>
+<rect x="420" y="860" width="300" height="80" rx="12" fill="#0c2227" stroke="#2b4d56" />
+<text x="440" y="892" font-size="18" fill="#f2f8f9" font-weight="650" text-anchor="start">pytest</text>
+<text x="440" y="918" font-size="15" fill="#a9c0c6" font-weight="400" text-anchor="start">7 local tests of the business rules</text>
+<rect x="800" y="860" width="300" height="80" rx="12" fill="#0c2227" stroke="#2b4d56" />
+<text x="820" y="892" font-size="18" fill="#f2f8f9" font-weight="650" text-anchor="start">GitHub</text>
+<text x="820" y="918" font-size="15" fill="#a9c0c6" font-weight="400" text-anchor="start">A branch and pull request per phase</text>
+<rect x="1190" y="860" width="342" height="80" rx="12" fill="#0c2227" stroke="#2b4d56" />
+<text x="1210" y="892" font-size="18" fill="#f2f8f9" font-weight="650" text-anchor="start">Asset Bundles</text>
+<text x="1210" y="918" font-size="15" fill="#a9c0c6" font-weight="400" text-anchor="start">Deploy schemas, jobs, pipelines</text>
+<path d="M370 900H412" fill="none" stroke="#8fa9b0" stroke-width="3" opacity=".35"/><path class="flow" d="M370 900H412" fill="none" stroke="#8fa9b0" stroke-width="3" marker-end="url(#g)"/>
+<path d="M722 900H792" fill="none" stroke="#8fa9b0" stroke-width="3" opacity=".35"/><path class="flow" d="M722 900H792" fill="none" stroke="#8fa9b0" stroke-width="3" marker-end="url(#g)"/>
+<path d="M1102 900H1182" fill="none" stroke="#8fa9b0" stroke-width="3" opacity=".35"/><path class="flow" d="M1102 900H1182" fill="none" stroke="#8fa9b0" stroke-width="3" marker-end="url(#g)"/>
+<path d="M1361 858V772H746V752" fill="none" stroke="#ff8a57" stroke-width="3" opacity=".35"/><path class="flow" d="M1361 858V772H746V752" fill="none" stroke="#ff8a57" stroke-width="3" marker-end="url(#b)"/>
+<text x="1064" y="764" font-size="15" fill="#ffab86" font-weight="400" text-anchor="middle" font-family="Consolas, Menlo, monospace">databricks bundle deploy</text>
+</svg>
