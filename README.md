@@ -1,5 +1,7 @@
 # Olist Lakehouse Pipeline
 
+**[Open the live app](https://avrahamshaked.com/olist/)**
+
 The project shows an end-to-end data pipeline using data engineering best practices on Databricks.
 
 It turns raw e-commerce data from Olist into analytics tables.
@@ -28,7 +30,7 @@ These are patterns, not proof that late delivery causes low scores. They cover t
 
 ## Web app
 
-The app in `web/` is plain HTML, CSS and JavaScript, with no build step. It reads a snapshot of summaries exported from Gold, so it can be hosted anywhere and visitors don't need a Databricks login. To try it, open `web/index.html` in a browser.
+The app in `web/` is plain HTML, CSS and JavaScript, with no build step. It reads a snapshot of summaries exported from Gold, so it can be hosted anywhere and visitors don't need a Databricks login. Try the [live version](https://avrahamshaked.com/olist/), or open `web/index.html` in a browser.
 
 You can pick a month, explore the map, compare two states, and sort and filter the product categories.
 
