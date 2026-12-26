@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    silver_pipeline:
+      name: silver_pipeline
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.silver.name}
+      serverless: true
+      libraries:
+        - glob:
+            include: ../src/silver/**
+      configuration:
+        bronze_schema: ${var.catalog}.${resources.schemas.bronze.name}
