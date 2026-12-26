@@ -6,12 +6,13 @@ It turns raw e-commerce data from Olist into analytics tables.
 
 These will help explore how delivery delays relate to review scores, and which product categories and states perform best.
 
-**Status:** in progress. The Bronze layer loads all nine source tables. Silver, Gold and the dashboard are next.
+**Status:** in progress. Bronze loads all nine source tables, and Silver cleans them into eight typed, quality-checked tables. Gold and the dashboard are next.
 
 ## Tech stack
 
 - Databricks Free Edition (serverless compute, Unity Catalog)
 - Auto Loader and Delta Lake for ingestion
+- Lakeflow declarative pipelines with data quality rules for Silver
 - Databricks Asset Bundles and the Databricks CLI for deployment
 - Git and GitHub for version control
 
@@ -21,7 +22,7 @@ These will help explore how delivery delays relate to review scores, and which p
 |---|---|
 | `databricks.yml` | Bundle configuration and deployment target |
 | `src/` | Pipeline code |
-| `resources/` | Schema, Volume and job definitions |
+| `resources/` | Schema, Volume, job and pipeline definitions |
 | `scripts/` | Local helper scripts |
 | `tests/` | Tests for the transformation logic |
 | `docs/` | Architecture diagram and screenshots |
@@ -77,7 +78,15 @@ You need a Databricks workspace with Unity Catalog and the [Databricks CLI](http
    databricks bundle run bronze_ingestion -t dev
    ```
 
-The job is safe to rerun: files that are already loaded are skipped.
+   The job is safe to rerun: files that are already loaded are skipped.
+
+7. Build the Silver tables:
+
+   ```bash
+   databricks bundle run silver_pipeline -t dev
+   ```
+
+   The run fails if any table's key is not unique.
 
 The bundle uses a catalog named `workspace` by default. To use another one, add `--var="catalog=<name>"` to the bundle commands and change `workspace` in the upload path.
 
@@ -91,9 +100,17 @@ To reload a Bronze table from scratch, reset the table and its checkpoint togeth
 
 If you delete only the checkpoint, the job appends every row again and duplicates the data.
 
+After reloading a Bronze table, also run a full refresh of its Silver table, because streaming tables expect their source to only grow:
+
+```bash
+databricks bundle run silver_pipeline -t dev --full-refresh <table>
+```
+
 ## Data
 
 This project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published on Kaggle by Olist under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license.
+
+Almost every order in the dataset (99.2%) has a review, which is unusually high. Findings about reviews describe these orders, not online shoppers in general.
 
 The data is not included in this repo. The [MIT license](LICENSE) covers only the code, not the dataset.
 

@@ -49,3 +49,33 @@
 **Why:** A fix applies to every table at once. Each table still has its own source folder, checkpoint and target table, so they can run in parallel and be reloaded separately.
 
 **Tradeoff:** All tables share the same reader options. Only the reviews file needs `multiLine`, but every file is read with it, so Spark can't split large files.
+
+## 6. A declarative pipeline for Silver
+
+**Context:** Silver has eight related tables that need typing, cleaning and quality rules.
+
+**Decision:** I use a declarative Lakeflow pipeline instead of notebooks like the one in Bronze.
+
+**Why:** I define what each table should contain, and the pipeline handles the run order, checkpoints and quality metrics. Tables that only need typing are streaming tables, so each run processes only new rows. `products` and `geolocation` are materialized views, because a changed translation or a new coordinate has to update existing rows.
+
+**Tradeoff:** I have less control over how each step runs, and the code only runs inside a pipeline, so it's harder to test locally.
+
+## 7. One row per zip code prefix in `geolocation`
+
+**Context:** The source has about 1 million rows for 19,015 zip code prefixes, with different city spellings and a few points outside Brazil.
+
+**Decision:** Silver keeps one row per prefix, with the median coordinates and the most common city and state. Points outside Brazil are ignored.
+
+**Why:** Joining orders to the raw table would multiply the orders and inflate revenue. The median is barely affected by a few wrong points, unlike the average.
+
+**Tradeoff:** Exact locations inside a prefix are lost. Four prefixes have only invalid points, so they have a city and state but no coordinates.
+
+## 8. When to drop, count or fail on bad data
+
+**Context:** Pipeline rules can drop a bad row, count it or stop the run.
+
+**Decision:** I drop rows that can't be used, such as those without a key. I count rows with a questionable value but keep them. The run fails if a table's key is not unique.
+
+**Why:** Eight orders are marked as delivered but have no delivery date. They are still real sales, so dropping them would make revenue wrong. A repeated key is different: it would silently inflate every total built on that table.
+
+**Tradeoff:** Gold has to handle the questionable values that Silver keeps. The key check runs after the tables are updated, so it reports duplicates but doesn't undo them.
